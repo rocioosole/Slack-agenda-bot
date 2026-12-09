@@ -1,0 +1,25 @@
+# Entorno y secretos
+.env
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+
+# Base de datos local
+data/
+*.db
+*.sqlite
+*.sqlite3
+
+# Testing y cache
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Sistema operativo
+.DS_Store
+
