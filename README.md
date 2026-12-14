@@ -11,12 +11,11 @@ Bot de Slack desarrollado en Python con **Bolt for Python (`slack_bolt`)** en **
 
 ## Capturas
 
-> TODO: Agregar capturas de pantalla del bot funcionando en Slack.
+### Comandos `/recordatorio` y `/entregas`
+![Uso de comandos y mención en Slack](docs/screenshot-commands.png)
 
-<!--
-![Uso de /recordatorio y /entregas](docs/screenshot-commands.png)
+### Recordatorio automático por DM (24 h antes)
 ![Recordatorio automático por DM](docs/screenshot-dm.png)
--->
 
 ## Estructura del proyecto
 
