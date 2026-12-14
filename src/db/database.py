@@ -137,6 +137,15 @@ class DeliveryRepository:
                 (delivery_id,),
             )
 
+    def delete_delivery(self, delivery_id: int, user_id: str) -> bool:
+        """Elimina una entrega del usuario indicado. Devuelve True si existía."""
+        with self._get_connection() as conn:
+            cursor = conn.execute(
+                "DELETE FROM deliveries WHERE id = ? AND user_id = ?",
+                (delivery_id, user_id),
+            )
+            return cursor.rowcount > 0
+
     @staticmethod
     def _row_to_delivery(row: sqlite3.Row) -> Delivery:
         return Delivery(

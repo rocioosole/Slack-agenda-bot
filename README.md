@@ -6,6 +6,7 @@ Bot de Slack desarrollado en Python con **Bolt for Python (`slack_bolt`)** en **
 
 - `/recordatorio <materia> <YYYY-MM-DD> <descripción>`: valida el formato y guarda una nueva entrega en SQLite (soporta materias con espacios, por ejemplo `Base de Datos`).
 - `/entregas`: lista tus entregas pendientes ordenadas cronológicamente.
+- `/completar <ID>`: marca una entrega como completada y la elimina de tus pendientes.
 - **Recordatorios automáticos (APScheduler)**: revisa periódicamente las entregas programadas para el día siguiente y envía un DM al usuario, marcando la entrega como notificada para evitar duplicados.
 - **Tests y CI**: suite de pruebas con `pytest` y workflow de GitHub Actions en cada `push`.
 
@@ -56,6 +57,7 @@ Bot de Slack desarrollado en Python con **Bolt for Python (`slack_bolt`)** en **
 4. **Slash Commands**:
    - Creá `/recordatorio` (hint: `<materia> <YYYY-MM-DD> <descripción>`).
    - Creá `/entregas`.
+   - Creá `/completar` (hint: `<ID>`).
 5. *(Opcional)* **Event Subscriptions**:
    - Activá **Enable Events** y suscribite a `app_mention`.
 

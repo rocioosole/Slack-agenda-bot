@@ -1,7 +1,12 @@
 from slack_bolt import App
 
 from src.db.database import DeliveryRepository
-from src.utils.parser import REMINDER_USAGE, parse_reminder_command
+from src.utils.parser import (
+    COMPLETE_USAGE,
+    REMINDER_USAGE,
+    parse_complete_command,
+    parse_reminder_command,
+)
 
 
 def register_command_handlers(app: App, repo: DeliveryRepository) -> None:
@@ -49,3 +54,24 @@ def register_command_handlers(app: App, repo: DeliveryRepository) -> None:
                 f"• `{item.due_date.isoformat()}` — *{item.subject}*: {item.description} _(ID #{item.id})_"
             )
         respond("\n".join(lines))
+
+    @app.command("/completar")
+    def handle_completar(ack, command: dict, respond) -> None:
+        ack()
+        user_id = command["user_id"]
+        raw_text = command.get("text", "")
+
+        try:
+            delivery_id = parse_complete_command(raw_text)
+        except ValueError as exc:
+            respond(f":warning: {exc}\n\n{COMPLETE_USAGE}")
+            return
+
+        if repo.delete_delivery(delivery_id, user_id):
+            respond(
+                f":tada: ¡Entrega *#{delivery_id}* marcada como completada y eliminada de tus pendientes!"
+            )
+        else:
+            respond(
+                f":mag: No encontré ninguna entrega tuya con el ID *#{delivery_id}*. Usá `/entregas` para ver tus IDs."
+            )

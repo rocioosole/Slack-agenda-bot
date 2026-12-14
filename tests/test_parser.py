@@ -2,7 +2,7 @@ from datetime import date
 
 import pytest
 
-from src.utils.parser import parse_reminder_command
+from src.utils.parser import parse_complete_command, parse_reminder_command
 
 FIXED_TODAY = date(2026, 12, 9)
 
@@ -69,4 +69,15 @@ def test_parse_invalid_calendar_date_raises() -> None:
 def test_parse_past_date_raises() -> None:
     with pytest.raises(ValueError, match="ya pasó"):
         parse_reminder_command("Quimica 2026-12-08 Parcial", today=FIXED_TODAY)
+
+
+def test_parse_complete_command_valid() -> None:
+    assert parse_complete_command("3") == 3
+    assert parse_complete_command("  #12 ") == 12
+
+
+@pytest.mark.parametrize("raw_text", ["", "  ", "abc", "0", "-5"])
+def test_parse_complete_command_invalid(raw_text: str) -> None:
+    with pytest.raises(ValueError):
+        parse_complete_command(raw_text)
 

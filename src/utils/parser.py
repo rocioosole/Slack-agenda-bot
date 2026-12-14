@@ -10,6 +10,11 @@ REMINDER_USAGE = (
     "*Ejemplo:* `/recordatorio Base de Datos 2026-12-20 Entrega TP3`"
 )
 
+COMPLETE_USAGE = (
+    "*Uso correcto:* `/completar <ID>`\n"
+    "*Ejemplo:* `/completar 1`"
+)
+
 
 @dataclass(frozen=True)
 class ReminderInput:
@@ -63,3 +68,19 @@ def parse_reminder_command(text: str, today: date | None = None) -> ReminderInpu
         )
 
     return ReminderInput(subject=subject, due_date=parsed_date, description=description)
+
+
+def parse_complete_command(text: str) -> int:
+    """Parsea y valida el ID numérico del comando /completar."""
+    cleaned = text.strip().lstrip("#")
+    if not cleaned:
+        raise ValueError("Tenés que indicar el ID de la entrega a completar.")
+
+    if not cleaned.isdigit():
+        raise ValueError(f"El ID `{cleaned}` debe ser un número entero positivo.")
+
+    delivery_id = int(cleaned)
+    if delivery_id <= 0:
+        raise ValueError("El ID debe ser mayor a 0.")
+
+    return delivery_id

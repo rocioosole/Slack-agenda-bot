@@ -46,3 +46,15 @@ def test_get_deliveries_due_on_and_mark_notified(repo: DeliveryRepository) -> No
     assert len(all_due) == 1
     assert all_due[0].notified_24h is True
 
+
+def test_delete_delivery_respects_owner(repo: DeliveryRepository) -> None:
+    id1 = repo.add_delivery("U1", "Quimica", date(2026, 12, 15), "Parcial 1")
+
+    # Otro usuario no puede borrar la entrega
+    assert repo.delete_delivery(id1, "U2") is False
+    # ID inexistente devuelve False
+    assert repo.delete_delivery(999, "U1") is False
+    # El dueño sí puede completarla/borrarla
+    assert repo.delete_delivery(id1, "U1") is True
+    assert repo.list_pending_deliveries("U1", from_date=date(2026, 12, 9)) == []
+
